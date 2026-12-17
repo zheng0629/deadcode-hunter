@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deadcode-hunter"
-version = "0.4.0"
+version = "0.4.1"
 description = "Find dead code in Python, Java and TypeScript projects — and prove it's safe to delete."
 readme = "README.md"
 requires-python = ">=3.10"
