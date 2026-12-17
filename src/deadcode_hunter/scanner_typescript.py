@@ -833,15 +833,17 @@ def scan_typescript_directory(
     root: Path | str, sid_counter: list[int] | None = None
 ) -> dict[str, FileInfo]:
     """Scan a directory (or a single file) for TypeScript/JavaScript sources."""
-    _require_tree_sitter()  # fail fast with the pip-install hint
     root_path = Path(root)
     if sid_counter is None:
         sid_counter = [0]
     if root_path.is_file():
-        paths = [root_path]
+        paths = [root_path] if root_path.suffix in _TS_EXTS else []
         root_path = root_path.parent
     else:
         paths = iter_typescript_files(root_path)
+    if not paths:
+        return {}
+    _require_tree_sitter()  # fail with the pip-install hint when TS files exist
     files: dict[str, FileInfo] = {}
     for path in paths:
         info = scan_typescript_file(root_path, path, sid_counter)
